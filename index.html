@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b132b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Happy Bird | Ultimate Arcade Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Oxanium:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="sky-glow sky-glow--left" aria-hidden="true"></div>
+    <div class="sky-glow sky-glow--right" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="title-wrap">
+        <p class="eyebrow">Smooth Arcade Web Game</p>
+        <h1>Happy Bird <span>Adventure</span></h1>
+      </header>
+
+      <section class="game-card" aria-label="Happy Bird game">
+        <div class="hud">
+          <div class="hud-item">
+            <span class="label">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="hud-item">
+            <span class="label">Best 👑</span>
+            <strong id="best" class="gold">0</strong>
+          </div>
+          <div class="hud-item level-item">
+            <span class="label">Tier</span>
+            <strong id="levelDisplay">Novice</strong>
+          </div>
+          <button id="soundToggleBtn" class="sound-toggle-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">🔊</button>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="gameCanvas" width="420" height="600" aria-label="Happy Bird play canvas"></canvas>
+          <div id="particleLayer" class="particle-layer" aria-hidden="true"></div>
+          <div id="scorePopLayer" class="score-pop-layer" aria-hidden="true"></div>
+
+          <!-- Ready / Start / Game Over Overlay -->
+          <div class="overlay" id="overlay">
+            <h2 id="overlayTitle">Ready to Fly?</h2>
+            <p id="overlayText" class="overlay-desc">Press <kbd>Space</kbd>, click or tap to flap and soar!</p>
+            
+            <div class="tap-indicator" id="tapIndicator">
+              <span class="tap-icon">👆</span>
+              <span>Tap Anywhere to Jump</span>
+            </div>
+
+            <div class="summary-box" id="summary" hidden>
+              <div class="summary-row highlight">
+                <span>Final Score</span>
+                <strong id="finalScore">0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Best Record</span>
+                <strong id="summaryBest">0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Rank Reached</span>
+                <strong id="summaryLevel">Novice</strong>
+              </div>
+              <div class="medal-badge-wrap" id="medalWrap">
+                <span class="medal-icon" id="medalIcon">🥉</span>
+                <span class="medal-name" id="medalName">Bronze Medal</span>
+              </div>
+              <div id="newRecordBanner" hidden>
+                <span class="new-record-badge">⭐ New High Score! ⭐</span>
+              </div>
+            </div>
+
+            <button id="startBtn" class="btn-primary" type="button">Start Game</button>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="flapBtn" class="control-btn flap-btn" type="button" aria-label="Flap Wings">
+            <span>🚀</span> Flap
+          </button>
+          <button id="restartBtn" class="control-btn restart-btn" type="button" aria-label="Restart Game">
+            <span>🔄</span> Restart
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
